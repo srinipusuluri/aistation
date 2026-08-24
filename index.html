@@ -12,75 +12,250 @@
   --bg:#070b14;--panel:#0d1424;--panel2:#111a2d;--text:#edf2ff;--muted:#9aa7bf;
   --line:rgba(255,255,255,.09);--a:#7c83ff;--b:#20c7d9;--c:#a78bfa;
   --max:1240px;
+  /* vibrant spectrum — cycled across cards, pills, steps, stats, sections */
+  --c1:#6366f1;--c2:#a855f7;--c3:#ec4899;--c4:#fb923c;--c5:#22d3ee;--c6:#34d399;
+  --ac:var(--c1);
+  --card:linear-gradient(150deg,rgba(17,26,45,.92),rgba(11,17,30,.92));
+  --wash:rgba(255,255,255,.03);
+  --shadow:0 30px 80px rgba(0,0,0,.35);
+  --aurora:.85;
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
-radial-gradient(circle at 15% 5%,rgba(99,102,241,.18),transparent 30%),
-radial-gradient(circle at 85% 10%,rgba(6,182,212,.12),transparent 28%),var(--bg);color:var(--text);line-height:1.55}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+
+/* ---------- animated aurora field ---------- */
+body:before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;opacity:var(--aurora);
+background:
+ radial-gradient(34% 38% at 14% 10%,color-mix(in srgb,var(--c1) 55%,transparent),transparent 70%),
+ radial-gradient(30% 34% at 86% 8%,color-mix(in srgb,var(--c5) 45%,transparent),transparent 70%),
+ radial-gradient(32% 36% at 78% 62%,color-mix(in srgb,var(--c2) 42%,transparent),transparent 70%),
+ radial-gradient(30% 34% at 18% 84%,color-mix(in srgb,var(--c6) 34%,transparent),transparent 70%),
+ radial-gradient(26% 30% at 50% 40%,color-mix(in srgb,var(--c3) 26%,transparent),transparent 70%);
+filter:blur(70px) saturate(140%);animation:drift 30s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(120% 90% at 50% 0%,transparent 40%,var(--bg) 100%)}
+@keyframes drift{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(2%,-2%,0) scale(1.08)}
+  100%{transform:translate3d(-2%,2%,0) scale(1.04)}
+}
+
 a{color:inherit;text-decoration:none}.wrap{max-width:var(--max);margin:auto;padding:0 28px}
-nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 0 35px rgba(99,102,241,.25)}
-.mark:after{content:"✦";font-size:20px;color:white}.navlinks{display:flex;gap:20px;color:#c2cbe0;font-size:14px}.navlinks a:hover{color:white}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:14px}.primary{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:white;box-shadow:0 12px 35px rgba(32,199,217,.16)}
-.hero{padding:95px 0 65px;position:relative;overflow:hidden}.eyebrow{color:#7fe8f2;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line)}
+nav:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--progress,0%);
+background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6));box-shadow:0 0 14px color-mix(in srgb,var(--c2) 60%,transparent)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;flex-shrink:0}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--c1),var(--c3) 55%,var(--c5));display:grid;place-items:center;box-shadow:0 0 30px color-mix(in srgb,var(--c2) 45%,transparent);animation:spin 9s linear infinite}
+.mark:after{content:"✦";font-size:20px;color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.navlinks{display:flex;gap:2px;color:#c2cbe0;font-size:14px;flex-wrap:nowrap;align-items:center}
+.navlinks>a,.morebtn{padding:8px 12px;border-radius:9px;transition:.2s;white-space:nowrap}
+.navlinks>a:hover,.morebtn:hover{color:#fff;background:color-mix(in srgb,var(--c1) 18%,transparent)}
+.morebtn{border:0;background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+.navmore{position:relative}
+.moremenu{position:absolute;right:0;top:calc(100% + 14px);display:none;grid-template-columns:1fr 1fr;gap:2px;padding:10px;min-width:430px;
+border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(20px) saturate(160%);
+box-shadow:0 30px 70px rgba(0,0,0,.45);z-index:60}
+.navmore.open .moremenu{display:grid;animation:fade .22s ease}
+.moremenu a{padding:10px 12px;border-radius:10px;font-size:13.5px;color:#c8d2e6;white-space:nowrap;transition:.18s}
+.moremenu a:hover{color:#fff;background:color-mix(in srgb,var(--c2) 20%,transparent)}
+.navtools{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--wash);color:var(--text);font-size:19px;cursor:pointer;align-items:center;justify-content:center}
+.mobilemenu{display:none;padding:10px 0 22px;border-top:1px solid var(--line);max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
+.mobilemenu.open{display:block;animation:fade .3s ease}
+.mobilemenu a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);color:#c8d2e6;font-weight:600}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:14px;background:var(--wash);transition:.22s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c2) 45%,transparent);background:color-mix(in srgb,var(--c2) 12%,transparent)}
+.primary{position:relative;border:0;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2) 45%,var(--c3) 72%,var(--c4));background-size:220% 100%;box-shadow:0 12px 34px color-mix(in srgb,var(--c2) 40%,transparent);animation:sweep 7s ease infinite}
+.primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px color-mix(in srgb,var(--c3) 48%,transparent);background-position:100% 0}
+@keyframes sweep{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+
+/* ---------- hero ---------- */
+.hero{padding:95px 0 65px;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:color-mix(in srgb,var(--ac) 82%,#fff);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;
+padding:6px 13px;border-radius:999px;background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 32%,transparent)}
+.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.75)}}
 h1{font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.065em;max-width:900px;margin:18px 0}
-.gradient{background:linear-gradient(100deg,#fff 15%,#a8b1ff 55%,#55e4ed);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:21px;color:var(--muted);max-width:760px}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.gradient{background:linear-gradient(100deg,#fff 8%,var(--c2) 42%,var(--c3) 62%,var(--c5) 88%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 9s ease infinite}
+.lead{font-size:21px;color:var(--muted);max-width:760px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
 .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:end}
-.signal{padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,26,45,.9),rgba(13,20,36,.72));border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
-.signal h3{margin:0 0 16px}.signal-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}.signal-row:last-child{border:0}
-section{padding:80px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.section-head h2{font-size:42px;line-height:1.05;letter-spacing:-.04em;margin:8px 0}.section-head p{max-width:600px;color:var(--muted)}
+.signal{position:relative;padding:26px;border:1px solid var(--line);background:var(--card);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.signal:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c5))}
+.signal h3{margin:0 0 16px}
+.signal-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:.2s}
+.signal-row:last-child{border:0}
+.signal-row b{color:var(--text)}
+.signal-row:hover{color:var(--text);padding-left:6px}
+
+/* ---------- sections ---------- */
+section{padding:80px 0;position:relative}
+section:nth-of-type(6n+1){--ac:var(--c1)}section:nth-of-type(6n+2){--ac:var(--c2)}section:nth-of-type(6n+3){--ac:var(--c3)}
+section:nth-of-type(6n+4){--ac:var(--c4)}section:nth-of-type(6n+5){--ac:var(--c5)}section:nth-of-type(6n+6){--ac:var(--c6)}
+section[id]:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(88%,var(--max));height:1px;
+background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ac) 55%,transparent),transparent)}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:34px}
+.section-head h2{font-size:42px;line-height:1.05;letter-spacing:-.04em;margin:14px 0 0}
+.section-head p{max-width:600px;color:var(--muted)}
+
+/* ---------- grids + cards ---------- */
 .grid{display:grid;gap:16px}.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
-.card{background:linear-gradient(150deg,rgba(17,26,45,.92),rgba(11,17,30,.92));border:1px solid var(--line);border-radius:20px;padding:24px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:rgba(124,131,255,.35)}
-.icon{font-size:26px;margin-bottom:14px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);margin:0}
-.number{font-size:38px;font-weight:850;letter-spacing:-.05em}.label{color:var(--muted);font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(13,20,36,.75)}.stat{padding:25px;border-right:1px solid var(--line)}.stat:last-child{border:0}
-.pill{display:inline-block;padding:6px 9px;border-radius:999px;background:rgba(124,131,255,.11);color:#b9c0ff;font-size:12px;margin:4px 3px 0 0}
-.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.flow .step{text-align:center;padding:20px 10px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.step strong{display:block;margin-bottom:5px}.step span{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}th,td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#aab4ca}td{color:#d9e0ef}tr:last-child td{border:0}
-.tagbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tag{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:#c7d0e5;background:rgba(255,255,255,.025);font-size:13px}
-.cta{padding:48px;border-radius:28px;border:1px solid rgba(124,131,255,.28);background:radial-gradient(circle at 80% 0%,rgba(32,199,217,.16),transparent 35%),linear-gradient(135deg,rgba(124,131,255,.12),rgba(13,20,36,.9))}
+.grid>.card:nth-child(6n+1){--ac:var(--c1)}.grid>.card:nth-child(6n+2){--ac:var(--c2)}.grid>.card:nth-child(6n+3){--ac:var(--c3)}
+.grid>.card:nth-child(6n+4){--ac:var(--c4)}.grid>.card:nth-child(6n+5){--ac:var(--c5)}.grid>.card:nth-child(6n+6){--ac:var(--c6)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;
+transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--ac),transparent 85%);opacity:0;transition:opacity .28s}
+.card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--ac) 16%,transparent),transparent 65%)}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--ac) 48%,transparent);
+box-shadow:0 26px 60px color-mix(in srgb,var(--ac) 26%,transparent),var(--shadow)}
+.card:hover:before,.card:hover:after{opacity:1}
+.icon{display:grid;place-items:center;width:54px;height:54px;font-size:26px;margin-bottom:16px;border-radius:16px;
+background:linear-gradient(145deg,color-mix(in srgb,var(--ac) 30%,transparent),color-mix(in srgb,var(--ac) 8%,transparent));
+border:1px solid color-mix(in srgb,var(--ac) 34%,transparent);box-shadow:0 8px 26px color-mix(in srgb,var(--ac) 22%,transparent);transition:.3s}
+.card:hover .icon{transform:translateY(-2px) rotate(-5deg) scale(1.06);box-shadow:0 12px 34px color-mix(in srgb,var(--ac) 40%,transparent)}
+.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);margin:0}
+
+/* ---------- stats ---------- */
+.number{font-size:38px;font-weight:850;letter-spacing:-.05em;
+background:linear-gradient(120deg,var(--ac),color-mix(in srgb,var(--ac) 35%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--panel) 80%,transparent);box-shadow:var(--shadow)}
+.stat{padding:26px;border-right:1px solid var(--line);position:relative;transition:.28s}
+.stat:nth-child(1){--ac:var(--c1)}.stat:nth-child(2){--ac:var(--c2)}.stat:nth-child(3){--ac:var(--c3)}.stat:nth-child(4){--ac:var(--c4)}.stat:nth-child(5){--ac:var(--c6)}
+.stat:hover{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.stat:last-child{border-right:0}
+
+/* ---------- pills + tags ---------- */
+.pill{display:inline-block;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;margin:5px 4px 0 0;transition:.2s;
+background:color-mix(in srgb,var(--ac) 16%,transparent);color:color-mix(in srgb,var(--ac) 72%,#fff);border:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.tagbar .pill:nth-child(5n+1){--ac:var(--c1)}.tagbar .pill:nth-child(5n+2){--ac:var(--c3)}.tagbar .pill:nth-child(5n+3){--ac:var(--c5)}
+.tagbar .pill:nth-child(5n+4){--ac:var(--c4)}.tagbar .pill:nth-child(5n+5){--ac:var(--c6)}
+.pill:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ac) 28%,transparent)}
+.tagbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:#c7d0e5;background:var(--wash);font-size:13px;transition:.2s}
+.tag:hover{border-color:color-mix(in srgb,var(--ac) 50%,transparent);color:var(--text);background:color-mix(in srgb,var(--ac) 14%,transparent);transform:translateY(-2px)}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;counter-reset:s;position:relative}
+.flow .step{position:relative;text-align:center;padding:26px 12px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.28s;overflow:hidden}
+.flow .step:nth-child(1){--ac:var(--c1)}.flow .step:nth-child(2){--ac:var(--c2)}.flow .step:nth-child(3){--ac:var(--c3)}
+.flow .step:nth-child(4){--ac:var(--c4)}.flow .step:nth-child(5){--ac:var(--c5)}.flow .step:nth-child(6){--ac:var(--c6)}
+.flow .step:before{counter-increment:s;content:counter(s);position:absolute;top:10px;left:12px;font-size:11px;font-weight:800;
+width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ac);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 60%,transparent)}
+.flow .step:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--ac),transparent)}
+.flow .step:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--ac) 50%,transparent);box-shadow:0 20px 44px color-mix(in srgb,var(--ac) 24%,transparent)}
+.step strong{display:block;margin-bottom:5px}.step span{font-size:12px;color:var(--muted)}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 26%,transparent),color-mix(in srgb,var(--c3) 18%,transparent),color-mix(in srgb,var(--c5) 22%,transparent))}
+td{color:#d9e0ef}tr:last-child td{border:0}
+tbody tr,table tr{transition:.2s}
+table tr:hover td{background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--text)}
+
+/* ---------- cta ---------- */
+.cta{position:relative;padding:48px;border-radius:28px;border:1px solid color-mix(in srgb,var(--c2) 34%,transparent);overflow:hidden;
+background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 20%,transparent),color-mix(in srgb,var(--c3) 14%,transparent) 50%,color-mix(in srgb,var(--c5) 18%,transparent)),var(--panel);
+box-shadow:var(--shadow)}
+.cta:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6))}
 .cta h2{font-size:42px;letter-spacing:-.04em;margin:0 0 12px}.cta p{color:var(--muted);max-width:700px}
-footer{padding:45px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer{display:flex;justify-content:space-between;gap:20px}
-@media(max-width:1000px){.navlinks{display:none}.hero-grid,.grid4,.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){.wrap{padding:0 18px}.hero{padding-top:65px}h1{font-size:52px}.hero-grid,.grid4,.grid3,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2n){border-right:0}.stat{border-bottom:1px solid var(--line)}.flow{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head h2,.cta h2{font-size:34px}.footer{display:block}}
 
-/* Theme variants */
+/* ---------- contact + footer ---------- */
+.contact-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.contact-option{display:flex;gap:13px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--wash);transition:.25s}
+.contact-option:nth-child(1){--ac:var(--c1)}.contact-option:nth-child(2){--ac:var(--c3)}.contact-option:nth-child(3){--ac:var(--c5)}
+.contact-option:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--ac) 50%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.contact-option .ci{font-size:25px}.contact-option small{display:block;color:var(--muted);margin-top:2px}
+footer{padding:45px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;position:relative}
+footer:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5),var(--c6));opacity:.7}
+.footer{display:flex;justify-content:space-between;gap:20px}
+
+/* ---------- theme switcher ---------- */
+.theme-switcher{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--wash)}
+.theme-dot{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.18);cursor:pointer;transition:.2s;padding:0}
+.theme-dot:hover{transform:scale(1.15)}
+.theme-dot.dark{background:linear-gradient(135deg,#6366f1,#22d3ee)}.theme-dot.light{background:linear-gradient(135deg,#f8fafc,#c7d2fe)}
+.theme-dot.violet{background:linear-gradient(135deg,#a855f7,#ec4899)}.theme-dot.emerald{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.theme-dot.active{outline:2px solid var(--c5);outline-offset:2px;transform:scale(1.1)}
+
+/* ---------- scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .navlinks{display:none}.burger{display:flex}
+  .hero-grid,.grid4,.grid3{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:repeat(3,1fr)}
+  .stat:nth-child(3n){border-right:0}
+}
+@media(max-width:650px){
+  .wrap{padding:0 18px}.hero{padding-top:65px}h1{font-size:52px}
+  .hero-grid,.grid4,.grid3,.grid2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(2n){border-right:0}.stat{border-bottom:1px solid var(--line)}
+  .flow{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head h2,.cta h2{font-size:34px}
+  .footer{display:block}.cta{padding:30px}.contact-options{grid-template-columns:1fr}
+  section{padding:58px 0}
+}
+@media(max-width:820px){.theme-switcher{display:none}}
+@media(max-width:700px){
+  .navtools .btn.primary{display:none}
+  .logo{font-size:15px}.mark{width:32px;height:32px}.mark:after{font-size:17px}
+  .nav{height:66px;gap:10px}
+  .mobilemenu a.mcta{margin-top:14px;border:0;border-radius:12px;text-align:center;font-weight:800;color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2) 45%,var(--c3) 72%,var(--c4));box-shadow:0 10px 28px color-mix(in srgb,var(--c2) 40%,transparent)}
+}
+@media(max-width:400px){.logo span:last-child{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- theme variants ---------- */
 body.theme-light{
-  --bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#111827;--muted:#5d6b82;
+  --bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#111827;--muted:#55637a;
   --line:rgba(15,23,42,.10);--a:#4f46e5;--b:#0891b2;--c:#7c3aed;
-  background:radial-gradient(circle at 15% 5%,rgba(99,102,241,.12),transparent 30%),radial-gradient(circle at 85% 10%,rgba(6,182,212,.10),transparent 28%),var(--bg)
+  --c1:#4f46e5;--c2:#9333ea;--c3:#db2777;--c4:#ea580c;--c5:#0891b2;--c6:#059669;
+  --card:linear-gradient(150deg,rgba(255,255,255,.97),rgba(241,245,249,.93));
+  --wash:rgba(15,23,42,.03);
+  --shadow:0 24px 60px rgba(15,23,42,.10);
+  --aurora:.42
 }
-body.theme-light nav{background:rgba(245,247,251,.82)}
-body.theme-light .card,body.theme-light .signal{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,245,249,.92))}
-body.theme-light .navlinks a{color:#526078}
+body.theme-light .navlinks a,body.theme-light .morebtn{color:#4c5a72}
+body.theme-light .moremenu a{color:#40506a}
 body.theme-light .btn{color:#172033}
+body.theme-light .primary{color:#fff}
+body.theme-light .tag{color:#40506a}
+body.theme-light td{color:#334155}
+body.theme-light .theme-dot{border-color:rgba(15,23,42,.15)}
+body.theme-light .gradient{background:linear-gradient(100deg,#111827 8%,var(--c2) 45%,var(--c3) 65%,var(--c5) 92%);-webkit-background-clip:text;background-clip:text}
+body.theme-light th{color:#0f172a}
 
-body.theme-midnight{
-  --bg:#030712;--panel:#07101d;--panel2:#0b1727;--text:#f5f7ff;--muted:#93a4bd;
-  --line:rgba(125,211,252,.10);--a:#38bdf8;--b:#22d3ee;--c:#818cf8;
-  background:radial-gradient(circle at 20% 0%,rgba(14,165,233,.16),transparent 32%),radial-gradient(circle at 90% 20%,rgba(99,102,241,.16),transparent 30%),var(--bg)
-}
 body.theme-violet{
   --bg:#0d0718;--panel:#171027;--panel2:#20163a;--text:#faf7ff;--muted:#b8abc9;
-  --line:rgba(216,180,254,.11);--a:#a855f7;--b:#ec4899;--c:#8b5cf6;
-  background:radial-gradient(circle at 15% 5%,rgba(168,85,247,.22),transparent 30%),radial-gradient(circle at 85% 10%,rgba(236,72,153,.14),transparent 28%),var(--bg)
+  --line:rgba(216,180,254,.13);--a:#a855f7;--b:#ec4899;--c:#8b5cf6;
+  --c1:#8b5cf6;--c2:#a855f7;--c3:#ec4899;--c4:#f472b6;--c5:#c084fc;--c6:#f0abfc;
+  --card:linear-gradient(150deg,rgba(32,22,58,.92),rgba(19,11,36,.92));
+  --aurora:.95
 }
 body.theme-emerald{
   --bg:#04120f;--panel:#081e19;--panel2:#0d2922;--text:#f0fdf8;--muted:#9ab9b0;
-  --line:rgba(52,211,153,.11);--a:#10b981;--b:#14b8a6;--c:#22c55e;
-  background:radial-gradient(circle at 15% 5%,rgba(16,185,129,.19),transparent 30%),radial-gradient(circle at 85% 10%,rgba(20,184,166,.12),transparent 28%),var(--bg)
+  --line:rgba(52,211,153,.14);--a:#10b981;--b:#14b8a6;--c:#22c55e;
+  --c1:#10b981;--c2:#14b8a6;--c3:#22d3ee;--c4:#a3e635;--c5:#2dd4bf;--c6:#4ade80;
+  --card:linear-gradient(150deg,rgba(13,41,34,.92),rgba(6,24,20,.92));
+  --aurora:.9
 }
-.theme-switcher{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
-.theme-dot{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.18);cursor:pointer}
-.theme-dot.dark{background:#111827}.theme-dot.light{background:#f8fafc}.theme-dot.violet{background:linear-gradient(135deg,#a855f7,#ec4899)}.theme-dot.emerald{background:linear-gradient(135deg,#10b981,#14b8a6)}
-.theme-dot.active{outline:2px solid var(--b);outline-offset:2px}
-.contact-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.contact-option{display:flex;gap:13px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
-.contact-option .ci{font-size:25px}.contact-option small{display:block;color:var(--muted);margin-top:2px}
-@media(max-width:800px){.contact-options{grid-template-columns:1fr}.theme-switcher{display:none}}
-
 </style>
 </head>
 
@@ -89,19 +264,34 @@ body.theme-emerald{
   <div class="wrap nav">
     <a class="logo" href="#"><span class="mark"></span><span>AI Transformation Factory</span></a>
     <div class="navlinks">
-      <a href="#transform">Transform</a><a href="#unique">Why Us</a><a href="#agents">Agents</a><a href="#accelerators">Accelerators</a><a href="#usecases">Use Cases</a>
-      <a href="#technology">Technology</a><a href="#trends">AI Trends</a><a href="#vibe-coding">AI Coding</a><a href="#ai-platforms">AI Platforms</a><a href="#advanced-rag">Advanced RAG</a><a href="#mcp">MCP</a><a href="#leadership">Leadership</a><a href="#training">Training</a><a href="#solutions">Solutions</a><a href="#governance">Trust</a><a href="#careers">Careers</a><a href="#academy">Academy</a><a href="#talent">Talent</a><a href="#governance">Governance</a><a href="#control">Control Tower</a>
+      <a href="#transform">Transform</a><a href="#agents">Agents</a><a href="#usecases">Use Cases</a><a href="#technology">Technology</a><a href="#trends">AI Trends</a><a href="#solutions">Solutions</a>
+      <div class="navmore">
+        <button class="morebtn" aria-expanded="false" aria-label="More sections" onclick="toggleMore(this)">More ▾</button>
+        <div class="moremenu">
+          <a href="#unique">Why Us</a><a href="#accelerators">Accelerators</a>
+          <a href="#vibe-coding">AI Coding</a><a href="#ai-platforms">AI Platforms</a>
+          <a href="#advanced-rag">Advanced RAG</a><a href="#mcp">MCP</a>
+          <a href="#leadership">Leadership</a><a href="#training">Training</a>
+          <a href="#academy">Academy</a><a href="#talent">Talent</a>
+          <a href="#governance">Governance</a><a href="#control">Control Tower</a>
+          <a href="#careers">Careers</a><a href="#contact">Contact</a>
+        </div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="navtools">
       <div class="theme-switcher" aria-label="Choose theme">
-        <button class="theme-dot dark active" title="Midnight" onclick="setTheme('')"></button>
-        <button class="theme-dot light" title="Light" onclick="setTheme('theme-light')"></button>
-        <button class="theme-dot violet" title="Violet" onclick="setTheme('theme-violet')"></button>
-        <button class="theme-dot emerald" title="Emerald" onclick="setTheme('theme-emerald')"></button>
+        <button class="theme-dot dark active" title="Midnight" aria-label="Midnight theme" onclick="setTheme('')"></button>
+        <button class="theme-dot light" title="Light" aria-label="Light theme" onclick="setTheme('theme-light')"></button>
+        <button class="theme-dot violet" title="Violet" aria-label="Violet theme" onclick="setTheme('theme-violet')"></button>
+        <button class="theme-dot emerald" title="Emerald" aria-label="Emerald theme" onclick="setTheme('theme-emerald')"></button>
       </div>
       <a class="btn primary" href="#contact">Start Transformation</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
     </div>
   </div>
+  <div class="wrap"><div class="mobilemenu" id="mobilemenu">
+    <a href="#transform">Transform</a><a href="#unique">Why Us</a><a href="#agents">Agents</a><a href="#accelerators">Accelerators</a><a href="#usecases">Use Cases</a><a href="#technology">Technology</a><a href="#trends">AI Trends</a><a href="#vibe-coding">AI Coding</a><a href="#ai-platforms">AI Platforms</a><a href="#advanced-rag">Advanced RAG</a><a href="#mcp">MCP</a><a href="#leadership">Leadership</a><a href="#training">Training</a><a href="#solutions">Solutions</a><a href="#academy">Academy</a><a href="#talent">Talent</a><a href="#governance">Governance</a><a href="#control">Control Tower</a><a href="#careers">Careers</a><a class="mcta" href="#contact">Start Transformation</a>
+  </div></div>
 </nav>
 
 <main>
@@ -564,6 +754,126 @@ body.theme-emerald{
 </div>
 </section>
 
+<section id="trends">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Trends Radar</div><h2>What is actually changing in enterprise AI.</h2></div>
+    <p>We track the shifts that change architecture decisions—not the noise. Each trend maps to a concrete engineering response.</p>
+  </div>
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🧠</div><h3>Reasoning Models</h3><p>Extended-thinking models trade latency for accuracy on planning, analysis and multi-step decisions.</p><div class="tagbar"><span class="pill">Planning</span><span class="pill">Test-time compute</span></div></div>
+    <div class="card"><div class="icon">🕸️</div><h3>Agentic Workflows</h3><p>Single-prompt calls give way to multi-step agents that plan, call tools, verify and self-correct.</p><div class="tagbar"><span class="pill">Tools</span><span class="pill">Orchestration</span></div></div>
+    <div class="card"><div class="icon">🔌</div><h3>Open Tool Standards</h3><p>MCP and shared tool contracts end bespoke integrations and make capabilities portable across models.</p><div class="tagbar"><span class="pill">MCP</span><span class="pill">Interop</span></div></div>
+    <div class="card"><div class="icon">🎛️</div><h3>Small + Large Routing</h3><p>Route by task complexity. Small models handle volume, frontier models handle judgment.</p><div class="tagbar"><span class="pill">Cost</span><span class="pill">Routing</span></div></div>
+    <div class="card"><div class="icon">📏</div><h3>Evaluation as Infrastructure</h3><p>Eval suites, LLM judges and regression gates become part of CI rather than a one-off benchmark.</p><div class="tagbar"><span class="pill">Evals</span><span class="pill">CI/CD</span></div></div>
+    <div class="card"><div class="icon">🧾</div><h3>Long Context + Memory</h3><p>Large context windows shift the design question from "what to retrieve" to "what to remember".</p><div class="tagbar"><span class="pill">Memory</span><span class="pill">Context</span></div></div>
+    <div class="card"><div class="icon">🖼️</div><h3>Multimodal Operations</h3><p>Documents, screenshots, audio and video become first-class enterprise inputs, not demos.</p><div class="tagbar"><span class="pill">Vision</span><span class="pill">Voice</span></div></div>
+    <div class="card"><div class="icon">🛡️</div><h3>AI Governance Maturity</h3><p>Regulation, model risk management and auditability move from policy documents into the runtime.</p><div class="tagbar"><span class="pill">Risk</span><span class="pill">Audit</span></div></div>
+  </div>
+</div>
+</section>
+
+<section id="vibe-coding">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Coding</div><h2>AI-native software delivery.</h2></div>
+    <p>Agentic coding changes how software gets built. We install the workflow, the guardrails and the review culture that make it safe at enterprise scale.</p>
+  </div>
+  <div class="flow">
+    <div class="step"><strong>Specify</strong><span>Intent + constraints</span></div>
+    <div class="step"><strong>Generate</strong><span>Agent-assisted build</span></div>
+    <div class="step"><strong>Verify</strong><span>Tests + evals</span></div>
+    <div class="step"><strong>Review</strong><span>Human accountability</span></div>
+    <div class="step"><strong>Ship</strong><span>CI/CD + rollback</span></div>
+    <div class="step"><strong>Learn</strong><span>Telemetry + patterns</span></div>
+  </div>
+  <div class="grid grid3" style="margin-top:20px">
+    <div class="card"><div class="icon">⚡</div><h3>Agentic Development</h3><p>Coding agents that read the repo, plan changes, run tests and open reviewable pull requests.</p><div class="tagbar"><span class="pill">Repo-aware</span><span class="pill">PR workflow</span></div></div>
+    <div class="card"><div class="icon">🧪</div><h3>Verification First</h3><p>Generated code is only as good as the tests around it. We make coverage and evals the gate.</p><div class="tagbar"><span class="pill">Tests</span><span class="pill">Gates</span></div></div>
+    <div class="card"><div class="icon">🔐</div><h3>Guardrails &amp; Secrets</h3><p>Sandboxed execution, permission models, secret hygiene and dependency review by default.</p><div class="tagbar"><span class="pill">Sandbox</span><span class="pill">Policy</span></div></div>
+    <div class="card"><div class="icon">📚</div><h3>Codebase Context</h3><p>Standards, architecture notes and conventions supplied to the agent so output matches the codebase.</p><div class="tagbar"><span class="pill">Conventions</span><span class="pill">Context</span></div></div>
+    <div class="card"><div class="icon">🔭</div><h3>Legacy Modernization</h3><p>Comprehension, documentation, test backfill and incremental migration of aging systems.</p><div class="tagbar"><span class="pill">Refactor</span><span class="pill">Migration</span></div></div>
+    <div class="card"><div class="icon">📊</div><h3>Engineering Telemetry</h3><p>Measure throughput, defect rate, review load and rework—so productivity claims are evidence-based.</p><div class="tagbar"><span class="pill">DORA</span><span class="pill">Quality</span></div></div>
+  </div>
+</div>
+</section>
+
+<section id="ai-platforms">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Platforms</div><h2>The platform layer, chosen on merit.</h2></div>
+    <p>Enterprises need a reference architecture across models, orchestration, data and operations—portable across clouds and vendors.</p>
+  </div>
+  <table>
+    <thead><tr><th>Platform layer</th><th>What it decides</th><th>Selection criteria</th></tr></thead>
+    <tbody>
+      <tr><td>Model &amp; Inference</td><td>Reasoning quality, latency, context, modality, cost per task</td><td>Benchmarks on your data, not vendor leaderboards</td></tr>
+      <tr><td>Orchestration &amp; Agents</td><td>Tool calling, planning, state, multi-agent coordination</td><td>Debuggability, framework lock-in, tracing depth</td></tr>
+      <tr><td>Knowledge &amp; Retrieval</td><td>Vector, hybrid and graph retrieval over enterprise content</td><td>Freshness, permissions, recall on real queries</td></tr>
+      <tr><td>Data Foundation</td><td>Governed access to the systems of record that make AI useful</td><td>Lineage, quality, latency, entitlement propagation</td></tr>
+      <tr><td>Evaluation &amp; Observability</td><td>Whether the system is actually working in production</td><td>Trace fidelity, eval tooling, drift and cost telemetry</td></tr>
+      <tr><td>Security &amp; Governance</td><td>Identity, guardrails, residency, audit and model risk</td><td>Policy enforcement at runtime, not in documentation</td></tr>
+    </tbody>
+  </table>
+  <div class="grid grid3" style="margin-top:20px">
+    <div class="card"><div class="icon">⚖️</div><h3>Model Neutrality</h3><p>Abstract the model boundary so switching providers is a configuration change, not a rewrite.</p></div>
+    <div class="card"><div class="icon">☁️</div><h3>Multi-Cloud Landing Zones</h3><p>Reference deployments for AWS, Azure and Google Cloud with shared governance and security baselines.</p></div>
+    <div class="card"><div class="icon">💸</div><h3>FinOps for AI</h3><p>Token, inference and GPU cost attribution per use case, team and business outcome.</p></div>
+  </div>
+  <div class="tagbar" style="margin-top:18px">
+    <span class="tag">Model gateway</span><span class="tag">Prompt registry</span><span class="tag">Vector store</span><span class="tag">Feature store</span><span class="tag">Agent runtime</span><span class="tag">Tracing</span><span class="tag">Eval harness</span><span class="tag">Guardrails</span><span class="tag">Cost telemetry</span>
+  </div>
+</div>
+</section>
+
+<section id="advanced-rag">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Advanced RAG</div><h2>Retrieval that survives production.</h2></div>
+    <p>Naive vector search demos well and fails quietly. Enterprise retrieval needs hybrid search, permissions, ranking and measurement.</p>
+  </div>
+  <div class="flow">
+    <div class="step"><strong>Ingest</strong><span>Parse + normalize</span></div>
+    <div class="step"><strong>Chunk</strong><span>Structure-aware</span></div>
+    <div class="step"><strong>Index</strong><span>Hybrid + metadata</span></div>
+    <div class="step"><strong>Retrieve</strong><span>Query rewriting</span></div>
+    <div class="step"><strong>Rerank</strong><span>Precision boost</span></div>
+    <div class="step"><strong>Ground</strong><span>Cite + verify</span></div>
+  </div>
+  <div class="grid grid4" style="margin-top:20px">
+    <div class="card"><div class="icon">🔀</div><h3>Hybrid Search</h3><p>Combine dense vectors with keyword and filter search so exact terms and IDs are never lost.</p><div class="tagbar"><span class="pill">BM25</span><span class="pill">Vector</span></div></div>
+    <div class="card"><div class="icon">🧬</div><h3>Graph RAG</h3><p>Entity and relationship graphs answer questions that span many documents and hops.</p><div class="tagbar"><span class="pill">Knowledge graph</span><span class="pill">Multi-hop</span></div></div>
+    <div class="card"><div class="icon">🎯</div><h3>Reranking</h3><p>Cross-encoder reranking lifts precision where top-k similarity alone returns plausible-but-wrong context.</p><div class="tagbar"><span class="pill">Cross-encoder</span><span class="pill">Precision</span></div></div>
+    <div class="card"><div class="icon">✍️</div><h3>Query Understanding</h3><p>Rewriting, decomposition and multi-query expansion turn vague questions into retrievable ones.</p><div class="tagbar"><span class="pill">Rewrite</span><span class="pill">Decompose</span></div></div>
+    <div class="card"><div class="icon">🔒</div><h3>Permission-Aware Retrieval</h3><p>Entitlements enforced at query time so answers never cross a boundary the user cannot cross.</p><div class="tagbar"><span class="pill">ACL</span><span class="pill">Row-level</span></div></div>
+    <div class="card"><div class="icon">📑</div><h3>Structure-Aware Chunking</h3><p>Respect tables, headings, contracts and code so chunks stay semantically whole.</p><div class="tagbar"><span class="pill">Layout</span><span class="pill">Tables</span></div></div>
+    <div class="card"><div class="icon">🔗</div><h3>Grounding &amp; Citations</h3><p>Every claim traceable to a source passage, with abstention when evidence is insufficient.</p><div class="tagbar"><span class="pill">Attribution</span><span class="pill">Abstain</span></div></div>
+    <div class="card"><div class="icon">📐</div><h3>Retrieval Evaluation</h3><p>Measure recall, precision, faithfulness and answer quality against a curated golden set.</p><div class="tagbar"><span class="pill">Golden set</span><span class="pill">Faithfulness</span></div></div>
+  </div>
+</div>
+</section>
+
+<section id="mcp">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Model Context Protocol</div><h2>One standard between AI and your enterprise.</h2></div>
+    <p>MCP is an open protocol for connecting AI systems to tools, data and workflows—so integrations are built once and reused across every model and agent.</p>
+  </div>
+  <div class="grid grid3">
+    <div class="card"><div class="icon">🔌</div><h3>Build Once, Reuse Everywhere</h3><p>Expose a system through one MCP server instead of a bespoke connector per model and per agent.</p><div class="tagbar"><span class="pill">Servers</span><span class="pill">Reuse</span></div></div>
+    <div class="card"><div class="icon">🧰</div><h3>Tools, Resources, Prompts</h3><p>Standard primitives for actions, read-only context and reusable prompt templates.</p><div class="tagbar"><span class="pill">Tools</span><span class="pill">Resources</span></div></div>
+    <div class="card"><div class="icon">🏛️</div><h3>Enterprise MCP Registry</h3><p>A governed catalog of approved servers with ownership, versioning and access policy.</p><div class="tagbar"><span class="pill">Catalog</span><span class="pill">Versioning</span></div></div>
+    <div class="card"><div class="icon">🔐</div><h3>Identity &amp; Authorization</h3><p>User identity propagated to the underlying system so tool calls respect existing entitlements.</p><div class="tagbar"><span class="pill">OAuth</span><span class="pill">Scopes</span></div></div>
+    <div class="card"><div class="icon">🧭</div><h3>Safe Tool Design</h3><p>Least-privilege scopes, human approval for irreversible actions and clear tool contracts.</p><div class="tagbar"><span class="pill">Least privilege</span><span class="pill">Approvals</span></div></div>
+    <div class="card"><div class="icon">🔍</div><h3>Traceability</h3><p>Every tool invocation logged with inputs, outputs and actor for audit and debugging.</p><div class="tagbar"><span class="pill">Audit</span><span class="pill">Tracing</span></div></div>
+  </div>
+  <div class="tagbar" style="margin-top:18px">
+    <span class="tag">CRM</span><span class="tag">ITSM</span><span class="tag">Data warehouse</span><span class="tag">Document store</span><span class="tag">Ticketing</span><span class="tag">ERP</span><span class="tag">Source control</span><span class="tag">Observability</span><span class="tag">Internal APIs</span>
+  </div>
+</div>
+</section>
+
+
 <section id="academy">
 <div class="wrap">
   <div class="section-head"><div><div class="eyebrow">AI Academy</div><h2>Don't just hire AI talent. Build it.</h2></div><p>Train fresh and experienced talent into production-ready AI Solution Engineers through labs, certifications and real enterprise projects.</p></div>
@@ -785,7 +1095,7 @@ body.theme-emerald{
 function setTheme(theme){
   document.body.classList.remove('theme-light','theme-violet','theme-emerald');
   if(theme) document.body.classList.add(theme);
-  localStorage.setItem('aiFactoryTheme', theme || 'dark');
+  try{localStorage.setItem('aiFactoryTheme', theme || 'dark');}catch(e){}
   document.querySelectorAll('.theme-dot').forEach(x=>x.classList.remove('active'));
   const active = theme === 'theme-light' ? '.theme-dot.light' :
                  theme === 'theme-violet' ? '.theme-dot.violet' :
@@ -797,9 +1107,86 @@ function openChat(e){
   const chat=document.getElementById('chat');
   if(chat){chat.style.display='block';chat.scrollIntoView({behavior:'smooth',block:'center'});}
 }
+function toggleMore(btn){
+  const w=btn.parentElement;
+  const open=w.classList.toggle('open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+function toggleMenu(btn){
+  const m=document.getElementById('mobilemenu');
+  const open=m.classList.toggle('open');
+  btn.textContent=open?'✕':'☰';
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
 (function(){
-  const saved=localStorage.getItem('aiFactoryTheme');
-  if(saved && saved!=='dark') setTheme(saved);
+  try{
+    const saved=localStorage.getItem('aiFactoryTheme');
+    if(saved && saved!=='dark') setTheme(saved);
+  }catch(e){}
+
+  const menu=document.getElementById('mobilemenu');
+  if(menu) menu.addEventListener('click',e=>{
+    if(e.target.tagName==='A'){
+      menu.classList.remove('open');
+      const b=document.querySelector('.burger');
+      if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}
+    }
+  });
+
+  const more=document.querySelector('.navmore');
+  if(more){
+    document.addEventListener('click',e=>{
+      if(!more.contains(e.target)){
+        more.classList.remove('open');
+        const b=more.querySelector('.morebtn');
+        if(b) b.setAttribute('aria-expanded','false');
+      }
+    });
+    more.addEventListener('click',e=>{if(e.target.tagName==='A') more.classList.remove('open');});
+  }
+
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress bar */
+  const nav=document.querySelector('nav');
+  let ticking=false;
+  function progress(){
+    const h=document.documentElement;
+    const max=h.scrollHeight-h.clientHeight;
+    const pct=max>0?(h.scrollTop/max)*100:0;
+    if(nav) nav.style.setProperty('--progress',pct.toFixed(2)+'%');
+    ticking=false;
+  }
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(progress);}},{passive:true});
+  progress();
+
+  if(reduced) return;
+
+  /* staggered scroll reveal */
+  const targets=document.querySelectorAll('.card,.stat,.flow .step,.signal,table,.cta,.contact-option,.section-head');
+  if(!('IntersectionObserver' in window)) return;
+  targets.forEach(el=>el.classList.add('reveal'));
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      const el=entry.target;
+      const siblings=el.parentElement?Array.from(el.parentElement.children):[];
+      const i=Math.min(siblings.indexOf(el),7);
+      el.style.transitionDelay=(i>0?i*60:0)+'ms';
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  targets.forEach(el=>io.observe(el));
+
+  /* cursor spotlight on cards */
+  document.addEventListener('pointermove',e=>{
+    const card=e.target.closest('.card');
+    if(!card) return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  },{passive:true});
 })();
 </script>
 
