@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI Transformation Factory | AI Agents, Accelerators & Talent</title>
+<meta name="description" content="Enterprise AI Transformation Factory — strategy, agents, accelerators, AI talent and managed AI operations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M32 10 50 20v24L32 54 14 44V20z' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='url(%23g)'/%3E%3Cpath d='M32 25V15M39 32h10M32 39v10M25 32H15' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --bg:#070b14;--panel:#0d1424;--panel2:#111a2d;--text:#edf2ff;--muted:#9aa7bf;
+  --line:rgba(255,255,255,.09);--a:#7c83ff;--b:#20c7d9;--c:#a78bfa;
+  --max:1240px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+radial-gradient(circle at 15% 5%,rgba(99,102,241,.18),transparent 30%),
+radial-gradient(circle at 85% 10%,rgba(6,182,212,.12),transparent 28%),var(--bg);color:var(--text);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:var(--max);margin:auto;padding:0 28px}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;box-shadow:0 0 35px rgba(99,102,241,.25)}
+.mark:after{content:"✦";font-size:20px;color:white}.navlinks{display:flex;gap:20px;color:#c2cbe0;font-size:14px}.navlinks a:hover{color:white}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:14px}.primary{background:linear-gradient(135deg,var(--a),var(--b));border:0;color:white;box-shadow:0 12px 35px rgba(32,199,217,.16)}
+.hero{padding:95px 0 65px;position:relative;overflow:hidden}.eyebrow{color:#7fe8f2;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+h1{font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.065em;max-width:900px;margin:18px 0}
+.gradient{background:linear-gradient(100deg,#fff 15%,#a8b1ff 55%,#55e4ed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:21px;color:var(--muted);max-width:760px}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:end}
+.signal{padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,26,45,.9),rgba(13,20,36,.72));border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.28)}
+.signal h3{margin:0 0 16px}.signal-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}.signal-row:last-child{border:0}
+section{padding:80px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:30px}.section-head h2{font-size:42px;line-height:1.05;letter-spacing:-.04em;margin:8px 0}.section-head p{max-width:600px;color:var(--muted)}
+.grid{display:grid;gap:16px}.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(150deg,rgba(17,26,45,.92),rgba(11,17,30,.92));border:1px solid var(--line);border-radius:20px;padding:24px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:rgba(124,131,255,.35)}
+.icon{font-size:26px;margin-bottom:14px}.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);margin:0}
+.number{font-size:38px;font-weight:850;letter-spacing:-.05em}.label{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(13,20,36,.75)}.stat{padding:25px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.pill{display:inline-block;padding:6px 9px;border-radius:999px;background:rgba(124,131,255,.11);color:#b9c0ff;font-size:12px;margin:4px 3px 0 0}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.flow .step{text-align:center;padding:20px 10px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.step strong{display:block;margin-bottom:5px}.step span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}th,td{padding:15px 17px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#aab4ca}td{color:#d9e0ef}tr:last-child td{border:0}
+.tagbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tag{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:#c7d0e5;background:rgba(255,255,255,.025);font-size:13px}
+.cta{padding:48px;border-radius:28px;border:1px solid rgba(124,131,255,.28);background:radial-gradient(circle at 80% 0%,rgba(32,199,217,.16),transparent 35%),linear-gradient(135deg,rgba(124,131,255,.12),rgba(13,20,36,.9))}
+.cta h2{font-size:42px;letter-spacing:-.04em;margin:0 0 12px}.cta p{color:var(--muted);max-width:700px}
+footer{padding:45px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:1000px){.navlinks{display:none}.hero-grid,.grid4,.grid3{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.wrap{padding:0 18px}.hero{padding-top:65px}h1{font-size:52px}.hero-grid,.grid4,.grid3,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2n){border-right:0}.stat{border-bottom:1px solid var(--line)}.flow{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head h2,.cta h2{font-size:34px}.footer{display:block}}
+
+/* Theme variants */
+body.theme-light{
+  --bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#111827;--muted:#5d6b82;
+  --line:rgba(15,23,42,.10);--a:#4f46e5;--b:#0891b2;--c:#7c3aed;
+  background:radial-gradient(circle at 15% 5%,rgba(99,102,241,.12),transparent 30%),radial-gradient(circle at 85% 10%,rgba(6,182,212,.10),transparent 28%),var(--bg)
+}
+body.theme-light nav{background:rgba(245,247,251,.82)}
+body.theme-light .card,body.theme-light .signal{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,245,249,.92))}
+body.theme-light .navlinks a{color:#526078}
+body.theme-light .btn{color:#172033}
+
+body.theme-midnight{
+  --bg:#030712;--panel:#07101d;--panel2:#0b1727;--text:#f5f7ff;--muted:#93a4bd;
+  --line:rgba(125,211,252,.10);--a:#38bdf8;--b:#22d3ee;--c:#818cf8;
+  background:radial-gradient(circle at 20% 0%,rgba(14,165,233,.16),transparent 32%),radial-gradient(circle at 90% 20%,rgba(99,102,241,.16),transparent 30%),var(--bg)
+}
+body.theme-violet{
+  --bg:#0d0718;--panel:#171027;--panel2:#20163a;--text:#faf7ff;--muted:#b8abc9;
+  --line:rgba(216,180,254,.11);--a:#a855f7;--b:#ec4899;--c:#8b5cf6;
+  background:radial-gradient(circle at 15% 5%,rgba(168,85,247,.22),transparent 30%),radial-gradient(circle at 85% 10%,rgba(236,72,153,.14),transparent 28%),var(--bg)
+}
+body.theme-emerald{
+  --bg:#04120f;--panel:#081e19;--panel2:#0d2922;--text:#f0fdf8;--muted:#9ab9b0;
+  --line:rgba(52,211,153,.11);--a:#10b981;--b:#14b8a6;--c:#22c55e;
+  background:radial-gradient(circle at 15% 5%,rgba(16,185,129,.19),transparent 30%),radial-gradient(circle at 85% 10%,rgba(20,184,166,.12),transparent 28%),var(--bg)
+}
+.theme-switcher{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
+.theme-dot{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.theme-dot.dark{background:#111827}.theme-dot.light{background:#f8fafc}.theme-dot.violet{background:linear-gradient(135deg,#a855f7,#ec4899)}.theme-dot.emerald{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.theme-dot.active{outline:2px solid var(--b);outline-offset:2px}
+.contact-options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.contact-option{display:flex;gap:13px;align-items:center;padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+.contact-option .ci{font-size:25px}.contact-option small{display:block;color:var(--muted);margin-top:2px}
+@media(max-width:800px){.contact-options{grid-template-columns:1fr}.theme-switcher{display:none}}
+
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="mark"></span><span>AI Transformation Factory</span></a>
+    <div class="navlinks">
+      <a href="#transform">Transform</a><a href="#unique">Why Us</a><a href="#agents">Agents</a><a href="#accelerators">Accelerators</a><a href="#usecases">Use Cases</a>
+      <a href="#technology">Technology</a><a href="#trends">AI Trends</a><a href="#vibe-coding">AI Coding</a><a href="#ai-platforms">AI Platforms</a><a href="#advanced-rag">Advanced RAG</a><a href="#mcp">MCP</a><a href="#leadership">Leadership</a><a href="#training">Training</a><a href="#solutions">Solutions</a><a href="#governance">Trust</a><a href="#careers">Careers</a><a href="#academy">Academy</a><a href="#talent">Talent</a><a href="#governance">Governance</a><a href="#control">Control Tower</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="theme-switcher" aria-label="Choose theme">
+        <button class="theme-dot dark active" title="Midnight" onclick="setTheme('')"></button>
+        <button class="theme-dot light" title="Light" onclick="setTheme('theme-light')"></button>
+        <button class="theme-dot violet" title="Violet" onclick="setTheme('theme-violet')"></button>
+        <button class="theme-dot emerald" title="Emerald" onclick="setTheme('theme-emerald')"></button>
+      </div>
+      <a class="btn primary" href="#contact">Start Transformation</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Enterprise AI • Engineering • Talent • Operations</div>
+      <h1><span class="gradient">Build the AI Workforce for Enterprise.</span></h1>
+      <p class="lead">Move from AI experimentation to AI-powered operations with strategy, multi-cloud AI, production agents, reusable accelerators, globally trained AI Solution Engineers and managed AI operations.</p>
+      <div class="actions"><a class="btn primary" href="#transform">Explore the Factory →</a><a class="btn" href="#agents">Explore Agents</a></div>
+    </div>
+    <div class="signal">
+      <h3>Enterprise AI Operating Model</h3>
+      <div class="signal-row"><span>AI Transformation</span><b>Strategy → ROI</b></div>
+      <div class="signal-row"><span>AI Engineering</span><b>Build → Deploy</b></div>
+      <div class="signal-row"><span>AI Workforce</span><b>Train → Forward Deploy</b></div>
+      <div class="signal-row"><span>AI Operations</span><b>Observe → Optimize</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="unique">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Why We’re Different</div><h2>Most companies sell one layer. We connect the entire AI transformation stack.</h2></div>
+    <p>Models change. Tools change. Clouds change. Our architecture, talent and accelerator system is designed to evolve with them.</p>
+  </div>
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🌐</div><h3>Vendor-Neutral</h3><p>Use AWS, Azure, GCP, OpenAI, Anthropic, Gemini, Snowflake, Databricks and the right ecosystem for the job.</p></div>
+    <div class="card"><div class="icon">🏭</div><h3>AI Factory</h3><p>Reusable agents, accelerators, reference architectures and engineering standards reduce time from idea to production.</p></div>
+    <div class="card"><div class="icon">🎓</div><h3>Build the Workforce</h3><p>Train fresh and experienced talent into AI Solution Engineers through an applied academy and production labs.</p></div>
+    <div class="card"><div class="icon">🚀</div><h3>Forward Deployment</h3><p>Put AI architects and engineers directly alongside enterprise teams instead of handing over a slide deck.</p></div>
+    <div class="card"><div class="icon">🔄</div><h3>Full Lifecycle</h3><p>Strategy → Build → Deploy → Operate → Optimize, with one transformation model from discovery to production.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>AI Trust Built In</h3><p>Governance, risk, benchmarks, guardrails, evaluation and observability are part of the product architecture.</p></div>
+    <div class="card"><div class="icon">🧠</div><h3>Compounding IP</h3><p>Every engagement strengthens the agent portfolio, accelerators, training curriculum and enterprise patterns.</p></div>
+    <div class="card"><div class="icon">📈</div><h3>Outcome Focused</h3><p>Measure adoption, deflection, revenue, retention, cost, quality and business value—not AI demos.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px;text-align:center;padding:32px">
+    <div class="eyebrow">Our Formula</div>
+    <h3 style="font-size:28px;margin:10px 0">Strategy + Technology + Agents + Talent + Operations = Enterprise AI Transformation</h3>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="number">10+</div><div class="label">AI / model platforms</div></div>
+    <div class="stat"><div class="number">100+</div><div class="label">Enterprise agents</div></div>
+    <div class="stat"><div class="number">50+</div><div class="label">Reusable accelerators</div></div>
+    <div class="stat"><div class="number">3</div><div class="label">Major cloud ecosystems</div></div>
+    <div class="stat"><div class="number">∞</div><div class="label">Global talent capacity</div></div>
+  </div>
+</div>
+</section>
+
+<section id="transform">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Transformation Engine</div><h2>Discover → Design → Build → Deploy → Operate → Optimize</h2></div><p>A repeatable enterprise AI lifecycle that turns strategy into production systems and measurable business outcomes.</p></div>
+  <div class="flow">
+    <div class="step"><strong>Discover</strong><span>Readiness + opportunities</span></div>
+    <div class="step"><strong>Design</strong><span>Architecture + roadmap</span></div>
+    <div class="step"><strong>Build</strong><span>Agents + applications</span></div>
+    <div class="step"><strong>Deploy</strong><span>Production AI pods</span></div>
+    <div class="step"><strong>Operate</strong><span>Quality + governance</span></div>
+    <div class="step"><strong>Optimize</strong><span>ROI + continuous learning</span></div>
+  </div>
+  <div class="grid grid3" style="margin-top:20px">
+    <div class="card"><div class="icon">🧭</div><h3>AI Readiness</h3><p>Assess business, data, cloud, security, governance and workforce maturity.</p></div>
+    <div class="card"><div class="icon">🧩</div><h3>AI Opportunity Engine</h3><p>Prioritize use cases by value, feasibility, data readiness, risk and time-to-value.</p></div>
+    <div class="card"><div class="icon">🏗️</div><h3>Enterprise Architecture</h3><p>Design vendor-neutral architectures across models, clouds, data, agents and applications.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="agents">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Agent Marketplace</div><h2>100+ enterprise agents</h2></div><p>Reusable business agents across customer experience, sales, finance, HR, IT, engineering, legal and operations.</p></div>
+  <div class="grid grid4">
+    <div class="card"><div class="icon">💬</div><h3>Customer</h3><p>Support, onboarding, success, escalation, retention and voice agents.</p><div class="tagbar"><span class="pill">CRM</span><span class="pill">RAG</span><span class="pill">Voice</span></div></div>
+    <div class="card"><div class="icon">📈</div><h3>Sales & Marketing</h3><p>Lead qualification, research, RFP, proposal, campaign and competitive intelligence.</p><div class="tagbar"><span class="pill">Research</span><span class="pill">CRM</span><span class="pill">Content</span></div></div>
+    <div class="card"><div class="icon">💰</div><h3>Finance</h3><p>Invoice, AP, AR, collections, forecasting, reporting and finance analyst agents.</p><div class="tagbar"><span class="pill">ERP</span><span class="pill">Analytics</span><span class="pill">Workflow</span></div></div>
+    <div class="card"><div class="icon">🛠️</div><h3>IT & Engineering</h3><p>Developer, code review, testing, incident, SRE, DevOps and service desk agents.</p><div class="tagbar"><span class="pill">GitHub</span><span class="pill">ITSM</span><span class="pill">Cloud</span></div></div>
+    <div class="card"><div class="icon">👥</div><h3>HR</h3><p>Recruiting, employee support, policy, onboarding, learning and workforce planning.</p></div>
+    <div class="card"><div class="icon">⚖️</div><h3>Legal</h3><p>Contract review, legal research, compliance, policy and legal operations.</p></div>
+    <div class="card"><div class="icon">📊</div><h3>Data</h3><p>Data analyst, SQL, quality, governance, migration, BI and analytics agents.</p></div>
+    <div class="card"><div class="icon">🏭</div><h3>Operations</h3><p>Procurement, supply chain, vendor risk, project management and executive agents.</p></div>
+  </div>
+</div>
+</section>
+
+
+<section id="usecases">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Enterprise AI Use Cases</div><h2>Turn customer signals into AI actions.</h2></div>
+    <p>A practical portfolio spanning knowledge, service, sales, revenue, customer intelligence and proactive engagement.</p>
+  </div>
+
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🔎</div><h3>Knowledge Base Search Agent</h3><p>Finds trusted answers across enterprise knowledge, policies, product documentation and customer history with citations.</p></div>
+    <div class="card"><div class="icon">📉</div><h3>Deflection Agent</h3><p>Resolves repetitive requests automatically, reducing human workload while measuring containment and customer outcomes.</p></div>
+    <div class="card"><div class="icon">🚨</div><h3>Escalation Agent</h3><p>Detects risk, sentiment, complexity or failure and routes the conversation to the right human or specialist.</p></div>
+    <div class="card"><div class="icon">💬</div><h3>Live Chat Agent</h3><p>Real-time customer assistance with knowledge, CRM context, tools, actions and human handoff.</p></div>
+
+    <div class="card"><div class="icon">🎙️</div><h3>Voice Chat Agent</h3><p>Natural voice interactions for service, support, qualification, scheduling and outbound engagement.</p></div>
+    <div class="card"><div class="icon">🚀</div><h3>Customer Onboarding Agent</h3><p>Guides customers through setup, documentation, configuration, education and first-value milestones.</p></div>
+    <div class="card"><div class="icon">🛎️</div><h3>Service Agent</h3><p>Investigates issues, searches knowledge, retrieves customer context and executes approved service actions.</p></div>
+    <div class="card"><div class="icon">🏢</div><h3>Internal HR Agent</h3><p>Answers employee questions, navigates HR policies and benefits, and initiates approved workflows.</p></div>
+
+    <div class="card"><div class="icon">⚖️</div><h3>Legal Agent</h3><p>Supports contract search, policy questions, legal intake, document review and compliance workflows.</p></div>
+    <div class="card"><div class="icon">📈</div><h3>Sales Agent</h3><p>Researches accounts, prepares meetings, summarizes opportunities and recommends next-best actions.</p></div>
+    <div class="card"><div class="icon">💵</div><h3>Revenue Intelligence Agent</h3><p>Connects pipeline, bookings, renewals, usage and financial signals to explain revenue performance.</p></div>
+    <div class="card"><div class="icon">🧠</div><h3>Customer Intelligence Agent</h3><p>Builds a 360° customer view from conversations, cases, product usage, transactions and sentiment.</p></div>
+
+    <div class="card"><div class="icon">🔮</div><h3>Churn Prediction Agent</h3><p>Identifies churn signals and recommends proactive retention actions based on customer behavior and risk.</p></div>
+    <div class="card"><div class="icon">📝</div><h3>Survey Intelligence Agent</h3><p>Analyzes surveys and feedback, detects themes and sentiment, and converts findings into action plans.</p></div>
+    <div class="card"><div class="icon">🔁</div><h3>Renewal Agent</h3><p>Monitors renewal readiness, usage, health and stakeholder signals and recommends intervention strategies.</p></div>
+    <div class="card"><div class="icon">🔔</div><h3>Proactive Alerts Agent</h3><p>Detects important changes and alerts teams before an issue becomes a customer or revenue problem.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="recommendations">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Customer Intelligence</div><h2>From summary to recommendation.</h2></div>
+    <p>The AI layer should not stop at answering questions. It should understand each customer, summarize the evidence and recommend the next best action.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h3>Customer intelligence pipeline</h3>
+    <div class="flow" style="margin-top:18px">
+      <div class="step"><strong>Signals</strong><span>Cases • Chat • Voice • Usage</span></div>
+      <div class="step"><strong>Context</strong><span>CRM • Orders • Contracts</span></div>
+      <div class="step"><strong>AI Summary</strong><span>What changed?</span></div>
+      <div class="step"><strong>Prediction</strong><span>Risk • Churn • Renewal</span></div>
+      <div class="step"><strong>Recommendation</strong><span>What should we do?</span></div>
+      <div class="step"><strong>Action</strong><span>Agent • Human • Workflow</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Customer</th><th>AI summary</th><th>Recommendation</th><th>Priority</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Customer X</strong></td>
+        <td>Support contacts increased, product usage declined and negative sentiment appeared in recent conversations.</td>
+        <td>Trigger a customer-success intervention, review unresolved cases and offer targeted enablement.</td>
+        <td><span class="pill">High</span></td>
+      </tr>
+      <tr>
+        <td><strong>Customer Y</strong></td>
+        <td>Usage is growing, support volume is stable and multiple teams are adopting the product.</td>
+        <td>Recommend expansion discussion and identify additional departments with high adoption potential.</td>
+        <td><span class="pill">Growth</span></td>
+      </tr>
+      <tr>
+        <td><strong>Customer Z</strong></td>
+        <td>Renewal is approaching while engagement is declining and key stakeholder activity has dropped.</td>
+        <td>Start renewal-risk playbook, identify executive sponsor and schedule a value review before renewal.</td>
+        <td><span class="pill">Critical</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</section>
+
+<section id="accelerators">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Accelerator Factory</div><h2>Build once. Deploy everywhere.</h2></div><p>Production-grade reference implementations that reduce delivery time and create reusable intellectual property.</p></div>
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🔎</div><h3>RAG Factory</h3><p>Ingestion, OCR, chunking, metadata, embeddings, hybrid search, reranking, compression and citations.</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Agent Factory</h3><p>Runtime, tools, MCP, memory, routing, approvals, permissions, lifecycle and orchestration.</p></div>
+    <div class="card"><div class="icon">🧪</div><h3>AI Evaluation</h3><p>Golden datasets, regression testing, groundedness, hallucination, agent and prompt evaluation.</p></div>
+    <div class="card"><div class="icon">📡</div><h3>AI Observability</h3><p>Tracing, latency, tokens, cost, tool failures, quality, escalation and production feedback.</p></div>
+    <div class="card"><div class="icon">🔐</div><h3>AI Security</h3><p>PII, prompt injection, access control, agent identity, tool permissions and auditability.</p></div>
+    <div class="card"><div class="icon">⚙️</div><h3>AI FinOps</h3><p>Model routing, token economics, cost attribution, budgets and optimization.</p></div>
+    <div class="card"><div class="icon">🧑‍⚖️</div><h3>Governance</h3><p>AI inventory, risk classification, policies, human oversight and compliance controls.</p></div>
+    <div class="card"><div class="icon">🎙️</div><h3>Voice AI</h3><p>Speech, reasoning, tool calling, interruption handling, escalation and call analytics.</p></div>
+  </div>
+</div>
+</section>
+
+
+
+
+<section id="training">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Training Academy</div><h2>From AI fundamentals to enterprise AI architect.</h2></div>
+    <p>Role-based, hands-on training designed for developers, architects, product leaders, data teams and enterprise transformation professionals.</p>
+  </div>
+
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🌱</div><div class="eyebrow">Level 01</div><h3>AI Foundations</h3><p>Understand AI, ML, LLMs, tokens, context windows, prompting, embeddings, inference and responsible AI.</p><div class="tagbar"><span class="pill">AI Basics</span><span class="pill">LLMs</span><span class="pill">Prompting</span></div></div>
+    <div class="card"><div class="icon">🧑‍💻</div><div class="eyebrow">Level 02</div><h3>AI Developer</h3><p>Build AI applications using Python or TypeScript, model APIs, structured outputs, streaming, function calling and production patterns.</p><div class="tagbar"><span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">APIs</span></div></div>
+    <div class="card"><div class="icon">🔎</div><div class="eyebrow">Level 03</div><h3>RAG Engineer</h3><p>Build enterprise knowledge systems with ingestion, chunking, metadata, embeddings, hybrid retrieval, reranking, citations and evaluation.</p><div class="tagbar"><span class="pill">RAG</span><span class="pill">Vector Search</span><span class="pill">Search</span></div></div>
+    <div class="card"><div class="icon">🤖</div><div class="eyebrow">Level 04</div><h3>Agent Engineer</h3><p>Design agents, tools, memory, orchestration, MCP, multi-agent workflows, human approval and reliable action execution.</p><div class="tagbar"><span class="pill">Agents</span><span class="pill">MCP</span><span class="pill">Tools</span></div></div>
+
+    <div class="card"><div class="icon">🧱</div><div class="eyebrow">Level 05</div><h3>Full-Stack AI Engineer</h3><p>Build complete AI products from UI and APIs through model orchestration, RAG, agents, data, security, testing and deployment.</p><div class="tagbar"><span class="pill">Frontend</span><span class="pill">Backend</span><span class="pill">AI</span><span class="pill">Cloud</span></div></div>
+    <div class="card"><div class="icon">☁️</div><div class="eyebrow">Level 06</div><h3>Cloud AI Engineer</h3><p>Deploy enterprise AI across AWS, Azure and Google Cloud with identity, networking, data, compute, model services and operations.</p><div class="tagbar"><span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">GCP</span></div></div>
+    <div class="card"><div class="icon">📊</div><div class="eyebrow">Level 07</div><h3>AI Data Engineer</h3><p>Design AI-ready data pipelines, lakehouse and warehouse architectures, vector stores, knowledge graphs, metadata and data quality.</p><div class="tagbar"><span class="pill">Snowflake</span><span class="pill">Databricks</span><span class="pill">Data</span></div></div>
+    <div class="card"><div class="icon">🧪</div><div class="eyebrow">Level 08</div><h3>AI Evaluation & QA</h3><p>Build benchmarks, golden datasets, regression testing, LLM-as-judge, groundedness, safety, agent trajectory and production quality systems.</p><div class="tagbar"><span class="pill">Evaluation</span><span class="pill">Testing</span><span class="pill">Quality</span></div></div>
+
+    <div class="card"><div class="icon">🛡️</div><div class="eyebrow">Level 09</div><h3>AI Security & Governance</h3><p>Learn AI risk, privacy, prompt injection, data leakage, guardrails, agent permissions, model governance, audit and responsible AI.</p><div class="tagbar"><span class="pill">Risk</span><span class="pill">Security</span><span class="pill">Guardrails</span></div></div>
+    <div class="card"><div class="icon">📡</div><div class="eyebrow">Level 10</div><h3>AI Platform & MLOps</h3><p>Build model and agent lifecycle platforms with CI/CD, observability, versioning, routing, FinOps, incident response and release management.</p><div class="tagbar"><span class="pill">MLOps</span><span class="pill">LLMOps</span><span class="pill">Observability</span></div></div>
+    <div class="card"><div class="icon">🏗️</div><div class="eyebrow">Level 11</div><h3>AI Solution Architect</h3><p>Translate enterprise business problems into secure, scalable AI architectures spanning models, agents, data, applications, integration and cloud.</p><div class="tagbar"><span class="pill">Architecture</span><span class="pill">Enterprise</span><span class="pill">Multi-Cloud</span></div></div>
+    <div class="card"><div class="icon">🧭</div><div class="eyebrow">Level 12</div><h3>Enterprise AI Architect</h3><p>Lead enterprise AI transformation, target operating models, AI portfolios, vendor strategy, governance, organizational change and measurable ROI.</p><div class="tagbar"><span class="pill">Strategy</span><span class="pill">Transformation</span><span class="pill">ROI</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="section-head" style="margin-bottom:18px">
+      <div><div class="eyebrow">Full-Stack AI Curriculum</div><h3 style="font-size:28px;margin:8px 0">One learning path. Multiple specialization tracks.</h3></div>
+      <p>Participants can progress vertically from fundamentals to architecture or specialize horizontally in agents, RAG, data, cloud, security and AI operations.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><strong>AI Basics</strong><span>Concepts + prompting</span></div>
+      <div class="step"><strong>Build</strong><span>Apps + APIs</span></div>
+      <div class="step"><strong>Ground</strong><span>RAG + knowledge</span></div>
+      <div class="step"><strong>Act</strong><span>Agents + MCP</span></div>
+      <div class="step"><strong>Production</strong><span>Cloud + security</span></div>
+      <div class="step"><strong>Architect</strong><span>Strategy + scale</span></div>
+    </div>
+  </div>
+
+  <div class="grid grid3" style="margin-top:18px">
+    <div class="card"><h3>Developer Bootcamps</h3><p>Intensive hands-on programs with labs, coding challenges, agent builds and production capstones.</p></div>
+    <div class="card"><h3>Architect Workshops</h3><p>Architecture decision exercises, reference architectures, threat modeling, governance and executive design reviews.</p></div>
+    <div class="card"><h3>Enterprise Team Training</h3><p>Customized programs aligned to your cloud, data platform, business applications and AI transformation roadmap.</p></div>
+    <div class="card"><h3>Executive AI Literacy</h3><p>For CIOs, CTOs, CDOs and business leaders: AI strategy, agentic transformation, risk, investment and ROI.</p></div>
+    <div class="card"><h3>AI Certification Prep</h3><p>Structured preparation for cloud, AI, architecture and vendor ecosystem certifications.</p></div>
+    <div class="card"><h3>Train-the-Trainer</h3><p>Create internal AI champions who can continue the organization's transformation after the initial engagement.</p></div>
+  </div>
+
+  <div class="cta" style="margin-top:28px">
+    <div class="eyebrow">Learn → Build → Deploy</div>
+    <h2>Turn training into production capability.</h2>
+    <p>Every advanced track uses realistic enterprise projects and can feed directly into the AI Solution Engineer talent pipeline and forward-deployed AI pods.</p>
+    <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=AI%20Training%20Program">Request Training →</a><a class="btn" href="#careers">Explore AI Careers</a></div>
+  </div>
+</div>
+</section>
+
+
+<section id="business-model">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Business Model</div><h2>Services that evolve into recurring AI revenue.</h2></div>
+    <p>Start with transformation work and progressively convert reusable capability into accelerators, agents, managed services and platform subscriptions.</p>
+  </div>
+  <div class="grid grid4">
+    <div class="card"><h3>AI Advisory</h3><p>Assessments, strategy, architecture, AI portfolio and transformation roadmaps.</p></div>
+    <div class="card"><h3>AI Engineering</h3><p>Fixed-scope or dedicated engineering teams for AI applications and agents.</p></div>
+    <div class="card"><h3>Forward-Deploy Pods</h3><p>Embedded AI architects, solution engineers, data engineers and AI QA.</p></div>
+    <div class="card"><h3>Accelerator Licensing</h3><p>Reusable RAG, agent, evaluation, governance and operations components.</p></div>
+    <div class="card"><h3>Agent Subscriptions</h3><p>Business agents delivered as reusable enterprise capabilities.</p></div>
+    <div class="card"><h3>Managed AI Operations</h3><p>Production monitoring, evaluation, governance, optimization and incident response.</p></div>
+    <div class="card"><h3>Academy</h3><p>Enterprise training, bootcamps, certification preparation and talent development.</p></div>
+    <div class="card"><h3>AI Control Tower</h3><p>Portfolio, governance, quality, cost, risk and ROI management as a platform.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="careers">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Careers</div><h2>Build the AI workforce with us.</h2></div>
+    <p>Join a global AI engineering organization building agents, accelerators and enterprise AI transformation solutions. Roles below are the initial hiring plan and can be converted into live requisitions as the company launches.</p>
+  </div>
+
+  <div class="grid grid2">
+    <div class="card">
+      <div class="eyebrow">USA • Remote</div>
+      <h3 style="font-size:25px">Enterprise AI Transformation Architect</h3>
+      <p>Lead enterprise AI strategy, target architecture, transformation roadmaps, vendor selection, governance and executive advisory.</p>
+      <div class="tagbar"><span class="pill">AI Strategy</span><span class="pill">Architecture</span><span class="pill">Agents</span><span class="pill">Cloud</span><span class="pill">Enterprise</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20Enterprise%20AI%20Transformation%20Architect">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">USA • Remote</div>
+      <h3 style="font-size:25px">Senior AI Solution Engineer</h3>
+      <p>Build production AI applications, RAG systems, agents, tool integrations and enterprise workflows across multiple model and cloud platforms.</p>
+      <div class="tagbar"><span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">RAG</span><span class="pill">Agents</span><span class="pill">MCP</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20Senior%20AI%20Solution%20Engineer">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">USA • Remote</div>
+      <h3 style="font-size:25px">AI Platform & Agent Engineer</h3>
+      <p>Develop reusable agent runtime capabilities, orchestration, memory, tool frameworks, evaluation pipelines and model routing.</p>
+      <div class="tagbar"><span class="pill">Agentic AI</span><span class="pill">LLMs</span><span class="pill">MCP</span><span class="pill">Evaluation</span><span class="pill">APIs</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20AI%20Platform%20and%20Agent%20Engineer">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">USA • Remote</div>
+      <h3 style="font-size:25px">AI Governance & Responsible AI Lead</h3>
+      <p>Design AI governance, risk frameworks, benchmarks, guardrails, evaluation standards, security controls and operating policies.</p>
+      <div class="tagbar"><span class="pill">Governance</span><span class="pill">Risk</span><span class="pill">Security</span><span class="pill">Guardrails</span><span class="pill">Evaluation</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20AI%20Governance%20Lead">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">India • Remote</div>
+      <h3 style="font-size:25px">AI Solution Engineer</h3>
+      <p>Join the global engineering pool and build enterprise RAG, agents, AI applications, integrations and evaluation systems.</p>
+      <div class="tagbar"><span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">RAG</span><span class="pill">Agents</span><span class="pill">Cloud</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20AI%20Solution%20Engineer%20India">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">India • Remote</div>
+      <h3 style="font-size:25px">Junior AI Engineer — Academy Track</h3>
+      <p>Early-career role for engineers entering AI. Learn LLM engineering, RAG, agents, APIs, cloud and production AI through the academy.</p>
+      <div class="tagbar"><span class="pill">Early Career</span><span class="pill">AI Academy</span><span class="pill">Python</span><span class="pill">LLMs</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20Junior%20AI%20Engineer%20India">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">India • Remote</div>
+      <h3 style="font-size:25px">RAG & Knowledge Engineer</h3>
+      <p>Build enterprise knowledge systems including ingestion, metadata, embeddings, hybrid retrieval, reranking, citations and refresh pipelines.</p>
+      <div class="tagbar"><span class="pill">RAG</span><span class="pill">Search</span><span class="pill">Vector DB</span><span class="pill">Data</span><span class="pill">Evaluation</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20RAG%20Knowledge%20Engineer">Express Interest →</a></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">India • Remote</div>
+      <h3 style="font-size:25px">AI QA & Evaluation Engineer</h3>
+      <p>Build golden datasets, automated evaluation, regression suites, agent trajectory testing, safety tests and production quality dashboards.</p>
+      <div class="tagbar"><span class="pill">AI Evaluation</span><span class="pill">Testing</span><span class="pill">LLM Judge</span><span class="pill">Observability</span></div>
+      <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Application%20-%20AI%20QA%20Evaluation%20Engineer">Express Interest →</a></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>How we hire and grow AI talent</h3>
+    <div class="flow" style="margin-top:18px">
+      <div class="step"><strong>Apply</strong><span>Skills + mindset</span></div>
+      <div class="step"><strong>Assess</strong><span>AI engineering lab</span></div>
+      <div class="step"><strong>Academy</strong><span>Structured training</span></div>
+      <div class="step"><strong>Build</strong><span>Real accelerator work</span></div>
+      <div class="step"><strong>Deploy</strong><span>Enterprise AI pod</span></div>
+      <div class="step"><strong>Grow</strong><span>Engineer → Architect</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;text-align:center">
+    <h3>Don't see your role?</h3>
+    <p>We're building a global AI talent pool across architecture, engineering, data, cloud, security, product and industry transformation.</p>
+    <div class="actions" style="justify-content:center"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=General%20AI%20Talent%20Interest">Join the Talent Network →</a></div>
+  </div>
+</div>
+</section>
+
+<section id="leadership">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Leadership</div><h2>Enterprise AI leadership grounded in architecture, engineering and transformation.</h2></div>
+    <p>Leadership brings enterprise architecture experience, AI engineering depth and a practical builder mindset to every transformation.</p>
+  </div>
+
+  <div class="card" style="padding:32px">
+    <div style="display:grid;grid-template-columns:1.1fr 1.9fr;gap:32px;align-items:start">
+      <div>
+        <div class="mark" style="width:72px;height:72px;border-radius:22px;font-size:28px;margin-bottom:18px"></div>
+        <div class="eyebrow">AI Advisor • Enterprise Architect • AI Transformation Leader</div>
+        <h3 style="font-size:34px;line-height:1.05;margin:10px 0">Srini Pusuluri</h3>
+        <p style="color:var(--muted)">Enterprise technology and AI transformation advisor focused on turning complex enterprise platforms, data and business processes into scalable AI systems.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:contact@yourcompany.com?subject=AI%20Advisory%20Discussion">Connect with the AI Advisor →</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>AI transformation portfolio</h3>
+        <p style="color:var(--muted)">A cross-platform skill portfolio spanning enterprise architecture, CRM transformation, AI engineering, data, agents and cloud.</p>
+
+        <div class="grid grid3" style="margin-top:18px">
+          <div class="card"><h3>Enterprise Architecture</h3><div class="tagbar">
+            <span class="pill">Solution Architecture</span><span class="pill">Enterprise Architecture</span><span class="pill">Integration</span><span class="pill">API Architecture</span><span class="pill">Multi-Cloud</span><span class="pill">Security</span>
+          </div></div>
+
+          <div class="card"><h3>Salesforce & CRM</h3><div class="tagbar">
+            <span class="pill">Sales Cloud</span><span class="pill">Service Cloud</span><span class="pill">Experience Cloud</span><span class="pill">CPQ</span><span class="pill">Revenue Cloud</span><span class="pill">Data Cloud</span><span class="pill">Agentforce</span><span class="pill">Omni-Channel</span>
+          </div></div>
+
+          <div class="card"><h3>Generative AI</h3><div class="tagbar">
+            <span class="pill">LLMs</span><span class="pill">Prompt Engineering</span><span class="pill">RAG</span><span class="pill">Embeddings</span><span class="pill">Vector Search</span><span class="pill">Multimodal AI</span><span class="pill">AI Evaluation</span>
+          </div></div>
+
+          <div class="card"><h3>Agentic AI</h3><div class="tagbar">
+            <span class="pill">AI Agents</span><span class="pill">Multi-Agent Systems</span><span class="pill">Agent Orchestration</span><span class="pill">Tool Calling</span><span class="pill">MCP</span><span class="pill">Agent Memory</span><span class="pill">Guardrails</span>
+          </div></div>
+
+          <div class="card"><h3>AI Engineering</h3><div class="tagbar">
+            <span class="pill">Python</span><span class="pill">TypeScript</span><span class="pill">APIs</span><span class="pill">LangChain</span><span class="pill">LlamaIndex</span><span class="pill">AI Applications</span><span class="pill">AI Testing</span>
+          </div></div>
+
+          <div class="card"><h3>Cloud & Data</h3><div class="tagbar">
+            <span class="pill">AWS</span><span class="pill">Azure</span><span class="pill">Google Cloud / Gemini Enterprise Agent Platform</span><span class="pill">Snowflake</span><span class="pill">Databricks</span><span class="pill">OpenSearch</span><span class="pill">Pinecone</span><span class="pill">Chroma</span><span class="pill">FAISS</span>
+          </div></div>
+
+          <div class="card"><h3>AI Platforms</h3><div class="tagbar">
+            <span class="pill">OpenAI</span><span class="pill">Anthropic Claude</span><span class="pill">Gemini</span><span class="pill">Azure AI</span><span class="pill">AWS Bedrock</span><span class="pill">Vertex AI</span><span class="pill">NVIDIA AI</span>
+          </div></div>
+
+          <div class="card"><h3>AI Operations</h3><div class="tagbar">
+            <span class="pill">Observability</span><span class="pill">Datadog</span><span class="pill">Tracing</span><span class="pill">AI FinOps</span><span class="pill">Model Routing</span><span class="pill">Evaluation</span><span class="pill">AI Governance</span>
+          </div></div>
+
+          <div class="card"><h3>Enterprise Transformation</h3><div class="tagbar">
+            <span class="pill">Lead-to-Cash</span><span class="pill">Service Transformation</span><span class="pill">Data Migration</span><span class="pill">Org Mergers</span><span class="pill">DevOps</span><span class="pill">CI/CD</span><span class="pill">Enterprise Integration</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid4" style="margin-top:18px">
+    <div class="card"><div class="number">15+</div><h3>Years Engineering</h3><p>Enterprise technology and transformation leadership.</p></div>
+    <div class="card"><div class="number">12+</div><h3>Years Salesforce</h3><p>CRM transformation, architecture and enterprise delivery.</p></div>
+    <div class="card"><div class="number">20+</div><h3>Salesforce Certifications</h3><p>Architecture, platform, CRM and specialized credentials.</p></div>
+    <div class="card"><div class="number">5+</div><h3>AI Certifications</h3><p>Focused on the rapidly evolving AI and agent ecosystem.</p></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Technology portfolio note</h3>
+    <p style="color:var(--muted)">The portfolio represents architecture and solution experience across these technologies and ecosystems; it does not imply certification, employment, partnership status or production use of every listed product. Vendor capabilities and product names evolve, so the technology catalog is maintained as a living reference.</p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Leadership philosophy</h3>
+    <p style="font-size:20px;color:var(--text);max-width:900px">“AI transformation should not be a collection of disconnected pilots. It should become an engineered enterprise capability—grounded in business value, reusable architecture, trusted data, production-grade agents, measurable outcomes and a workforce capable of operating the system.”</p>
+  </div>
+</div>
+</section>
+
+<section id="technology">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Technology Hub</div><h2>Vendor-neutral. Platform-native.</h2></div><p>Use the best technology for the enterprise instead of forcing every customer into one model or cloud.</p></div>
+  <table>
+    <thead><tr><th>Category</th><th>Technology ecosystem</th><th>Primary role</th></tr></thead>
+    <tbody>
+      <tr><td>Frontier / Model Ecosystem</td><td>OpenAI • Anthropic • Gemini • Mistral • Cohere • Llama</td><td>Models, reasoning, multimodal and agent workloads</td></tr>
+      <tr><td>Cloud AI</td><td>AWS • Azure • Google Cloud</td><td>AI infrastructure, agents, governance and security</td></tr>
+      <tr><td>Data & AI</td><td>Snowflake • Databricks • Palantir • MongoDB • Elastic</td><td>Enterprise data and intelligence</td></tr>
+      <tr><td>Agent / AI Apps</td><td>Sierra • Glean • LangChain • LlamaIndex</td><td>Agents, knowledge and orchestration</td></tr>
+      <tr><td>Observability</td><td>Datadog • Arize • LangSmith • W&B</td><td>Quality, tracing and operations</td></tr>
+      <tr><td>Enterprise Apps</td><td>Salesforce • ServiceNow • SAP • Oracle • Workday</td><td>Business workflows and systems of record</td></tr>
+    </tbody>
+  </table>
+  <div class="tagbar" style="margin-top:18px">
+    <span class="tag">OpenAI</span><span class="tag">Anthropic</span><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Google Cloud</span><span class="tag">Snowflake</span><span class="tag">Databricks</span><span class="tag">Datadog</span><span class="tag">Sierra</span><span class="tag">Salesforce</span><span class="tag">ServiceNow</span>
+  </div>
+</div>
+</section>
+
+<section id="academy">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">AI Academy</div><h2>Don't just hire AI talent. Build it.</h2></div><p>Train fresh and experienced talent into production-ready AI Solution Engineers through labs, certifications and real enterprise projects.</p></div>
+  <div class="grid grid3">
+    <div class="card"><div class="number">01</div><h3>AI Foundation</h3><p>LLMs, tokens, prompting, embeddings, inference and responsible AI.</p></div>
+    <div class="card"><div class="number">02</div><h3>AI Developer</h3><p>Python/TypeScript, SDKs, APIs, cloud services and AI application patterns.</p></div>
+    <div class="card"><div class="number">03</div><h3>AI Engineer</h3><p>RAG, vector search, agents, tools, MCP, memory and orchestration.</p></div>
+    <div class="card"><div class="number">04</div><h3>AI Solution Engineer</h3><p>Enterprise integration, security, evaluation, observability and architecture.</p></div>
+    <div class="card"><div class="number">05</div><h3>AI Architect</h3><p>Multi-cloud, multi-model, enterprise architecture and governance.</p></div>
+    <div class="card"><div class="number">06</div><h3>Transformation Architect</h3><p>Business strategy, portfolio management, operating model and ROI.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="talent">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Global Talent Cloud</div><h2>Forward-deployed AI engineering pods</h2></div><p>Local enterprise leadership combined with globally distributed AI engineering capacity.</p></div>
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🧭</div><h3>AI Architect</h3><p>Owns transformation architecture, model strategy and enterprise design.</p></div>
+    <div class="card"><div class="icon">🧑‍💻</div><h3>AI Solution Engineer</h3><p>Turns business problems into production AI systems.</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Agent Engineer</h3><p>Builds tools, agents, orchestration, memory and evaluation.</p></div>
+    <div class="card"><div class="icon">📐</div><h3>Data / Cloud Engineer</h3><p>Builds the data, integration and cloud foundation for AI.</p></div>
+  </div>
+</div>
+</section>
+
+
+
+<section id="solutions">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Enterprise Solution Portfolio</div><h2>Package AI capabilities into business outcomes.</h2></div>
+    <p>Customers can start with a specific business problem or assemble a complete transformation program.</p>
+  </div>
+  <div class="grid grid4">
+    <div class="card"><h3>AI Customer Service</h3><p>Knowledge search + deflection + live chat + voice + escalation + service agent + proactive alerts.</p></div>
+    <div class="card"><h3>AI Sales</h3><p>Account intelligence + research + meeting prep + opportunity analysis + next-best action + renewal support.</p></div>
+    <div class="card"><h3>AI Revenue</h3><p>Revenue intelligence + forecasting + churn prediction + expansion + renewal risk + alerts.</p></div>
+    <div class="card"><h3>AI Employee</h3><p>Internal knowledge + HR + IT service desk + legal + finance + productivity agents.</p></div>
+    <div class="card"><h3>Enterprise RAG</h3><p>Knowledge ingestion + hybrid retrieval + reranking + citations + refresh + evaluation + governance.</p></div>
+    <div class="card"><h3>Enterprise Agent Platform</h3><p>Agent runtime + tools + MCP + memory + identity + permissions + orchestration + evaluation.</p></div>
+    <div class="card"><h3>AI Control Tower</h3><p>Portfolio + agent inventory + models + cost + quality + risk + observability + ROI.</p></div>
+    <div class="card"><h3>AI Workforce Transformation</h3><p>Academy + role design + AI Solution Engineers + forward-deployed pods + operating model.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="governance">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">AI Trust & Operations</div><h2>Governance, risk, benchmarks, guardrails and observability.</h2></div>
+    <p>Make every AI system measurable, secure, explainable and continuously monitored from development through production.</p>
+  </div>
+
+  <div class="grid grid4">
+    <div class="card"><div class="icon">🛡️</div><h3>AI Governance</h3><p>AI inventory, model and agent ownership, policies, approvals, audit trails, data classification and human oversight.</p>
+      <div class="tagbar"><span class="pill">Policy</span><span class="pill">Audit</span><span class="pill">Ownership</span></div>
+    </div>
+    <div class="card"><div class="icon">⚠️</div><h3>AI Risk Management</h3><p>Identify and score model, data, security, privacy, compliance, hallucination and autonomous-action risks.</p>
+      <div class="tagbar"><span class="pill">Risk Score</span><span class="pill">PII</span><span class="pill">Compliance</span></div>
+    </div>
+    <div class="card"><div class="icon">📏</div><h3>AI Benchmarks</h3><p>Compare models and agents using task quality, groundedness, safety, latency, cost and business outcome benchmarks.</p>
+      <div class="tagbar"><span class="pill">Quality</span><span class="pill">Cost</span><span class="pill">Latency</span></div>
+    </div>
+    <div class="card"><div class="icon">🚧</div><h3>AI Guardrails</h3><p>Runtime controls for prompt injection, unsafe content, data leakage, tool permissions, policy violations and human approval.</p>
+      <div class="tagbar"><span class="pill">Runtime</span><span class="pill">Security</span><span class="pill">Human-in-loop</span></div>
+    </div>
+    <div class="card"><div class="icon">📡</div><h3>AI Observability</h3><p>Trace every model, agent, tool and workflow interaction with latency, errors, tokens, cost and outcome telemetry.</p>
+      <div class="tagbar"><span class="pill">Tracing</span><span class="pill">Metrics</span><span class="pill">Logs</span></div>
+    </div>
+    <div class="card"><div class="icon">🧪</div><h3>Continuous Evaluation</h3><p>Run regression, golden-set, groundedness, hallucination, safety and agent trajectory evaluations before and after release.</p>
+      <div class="tagbar"><span class="pill">Regression</span><span class="pill">Golden Sets</span><span class="pill">LLM Judge</span></div>
+    </div>
+    <div class="card"><div class="icon">💸</div><h3>AI FinOps</h3><p>Track token spend, model cost, cost per task, cost per customer and optimization opportunities across the AI portfolio.</p>
+      <div class="tagbar"><span class="pill">Token Cost</span><span class="pill">Budgets</span><span class="pill">Routing</span></div>
+    </div>
+    <div class="card"><div class="icon">🔐</div><h3>Agent Security</h3><p>Manage agent identity, least-privilege tools, secrets, API access, action authorization and immutable audit history.</p>
+      <div class="tagbar"><span class="pill">IAM</span><span class="pill">Least Privilege</span><span class="pill">Audit</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>AI production quality scorecard</h3>
+    <p style="margin-bottom:18px">Every model, agent and AI application receives a comparable operational score before production deployment.</p>
+    <table>
+      <thead><tr><th>Dimension</th><th>Benchmark</th><th>Production signal</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>Task success / answer quality</td><td>Outcome success</td><td>Improve model or prompt</td></tr>
+        <tr><td>Groundedness</td><td>Evidence-supported responses</td><td>Citation / source alignment</td><td>Improve retrieval</td></tr>
+        <tr><td>Safety</td><td>Policy violation rate</td><td>Guardrail events</td><td>Block or escalate</td></tr>
+        <tr><td>Reliability</td><td>Failure / timeout rate</td><td>Agent errors and tool failures</td><td>Repair workflow</td></tr>
+        <tr><td>Efficiency</td><td>Latency + cost per task</td><td>Tokens / run / customer</td><td>Route or optimize model</td></tr>
+        <tr><td>Business value</td><td>Deflection / conversion / retention</td><td>Real-world KPI</td><td>Scale or retire</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid grid3" style="margin-top:18px">
+    <div class="card"><h3>Before deployment</h3><p>Risk assessment → benchmark → red-team testing → security review → approval → production gate.</p></div>
+    <div class="card"><h3>During execution</h3><p>Guardrails → tracing → policy checks → tool authorization → human escalation → audit trail.</p></div>
+    <div class="card"><h3>After deployment</h3><p>Continuous evaluation → drift detection → customer feedback → incident review → model optimization.</p></div>
+  </div>
+</div>
+</section>
+
+
+
+<section id="operating-model">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Operating Model</div><h2>One platform from strategy to production.</h2></div>
+    <p>Our model connects advisory, engineering, reusable IP, talent and managed operations so customers do not have to stitch together multiple providers.</p>
+  </div>
+  <div class="grid grid3">
+    <div class="card"><div class="icon">1️⃣</div><h3>Assess</h3><p>AI maturity, business opportunities, data readiness, architecture, risk and economics.</p></div>
+    <div class="card"><div class="icon">2️⃣</div><h3>Prioritize</h3><p>Rank use cases by business value, feasibility, risk, time-to-value and readiness.</p></div>
+    <div class="card"><div class="icon">3️⃣</div><h3>Architect</h3><p>Select models, cloud, data, agent patterns, integrations, security and governance.</p></div>
+    <div class="card"><div class="icon">4️⃣</div><h3>Accelerate</h3><p>Start with reusable agents, reference architectures and engineering accelerators.</p></div>
+    <div class="card"><div class="icon">5️⃣</div><h3>Deploy</h3><p>Forward-deployed AI pods build and integrate with enterprise teams and systems.</p></div>
+    <div class="card"><div class="icon">6️⃣</div><h3>Operate</h3><p>Observe quality, risk, cost, adoption and business outcomes; continuously improve.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>The commercial flywheel</h3>
+    <div class="flow" style="margin-top:18px">
+      <div class="step"><strong>Advisory</strong><span>Strategy + roadmap</span></div>
+      <div class="step"><strong>Build</strong><span>Engineering + agents</span></div>
+      <div class="step"><strong>Accelerators</strong><span>Reusable IP</span></div>
+      <div class="step"><strong>Talent</strong><span>Academy + pods</span></div>
+      <div class="step"><strong>Operate</strong><span>Managed AI</span></div>
+      <div class="step"><strong>Platform</strong><span>Recurring value</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="validated">
+<div class="wrap">
+  <div class="section-head">
+    <div><div class="eyebrow">Validated Technology Direction</div><h2>Built around the current enterprise AI stack.</h2></div>
+    <p>The portal's architecture is intentionally aligned to current platform capabilities while remaining vendor-neutral.</p>
+  </div>
+  <div class="grid grid4">
+    <div class="card"><h3>OpenAI</h3><p>Enterprise agents, business context, execution, evaluation, governance, agent identity and observability.</p></div>
+    <div class="card"><h3>Google Cloud</h3><p>Gemini Enterprise Agent Platform, Agent Development Kit, runtime, memory, evaluation and centralized governance.</p></div>
+    <div class="card"><h3>AWS</h3><p>Amazon Bedrock plus AgentCore capabilities; Bedrock Guardrails can protect agent and knowledge-base workflows.</p></div>
+    <div class="card"><h3>Snowflake</h3><p>Cortex AI supports LLM access, multimodal analysis, agents and AI within Snowflake's security perimeter.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="control">
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">AI Control Tower</div><h2>Operate the AI workforce.</h2></div><p>A single executive and engineering view of portfolio, agents, models, cost, quality, risk and ROI.</p></div>
+  <div class="grid grid4">
+    <div class="card"><div class="number">42</div><h3>AI Initiatives</h3><p>Portfolio visibility from idea to production.</p></div>
+    <div class="card"><div class="number">18</div><h3>Production Agents</h3><p>Live agent inventory and health.</p></div>
+    <div class="card"><div class="number">94%</div><h3>Agent Success</h3><p>Quality and outcome monitoring.</p></div>
+    <div class="card"><div class="number">$8.4M</div><h3>AI Value</h3><p>Business value and ROI tracking.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Agent health model</h3>
+    <div class="tagbar"><span class="tag">Latency</span><span class="tag">Tokens</span><span class="tag">Cost</span><span class="tag">Errors</span><span class="tag">Groundedness</span><span class="tag">Hallucination</span><span class="tag">Tool failures</span><span class="tag">Escalations</span><span class="tag">User feedback</span><span class="tag">Model performance</span></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Industry AI</div><h2>Reusable transformation blueprints</h2></div><p>Turn horizontal AI capabilities into domain-specific solutions with measurable outcomes.</p></div>
+  <div class="grid grid4">
+    <div class="card"><h3>Financial Services</h3><p>KYC • fraud • lending • finance • compliance • service</p></div>
+    <div class="card"><h3>Insurance</h3><p>Claims • underwriting • policy • customer service</p></div>
+    <div class="card"><h3>Healthcare</h3><p>Patient support • documentation • revenue cycle</p></div>
+    <div class="card"><h3>Manufacturing</h3><p>Quality • supply chain • maintenance • engineering</p></div>
+    <div class="card"><h3>Retail</h3><p>Commerce • service • merchandising • supply chain</p></div>
+    <div class="card"><h3>SaaS</h3><p>Sales • support • success • engineering</p></div>
+    <div class="card"><h3>Technology</h3><p>Developer productivity • IT • security • data</p></div>
+    <div class="card"><h3>Professional Services</h3><p>Research • proposals • knowledge • delivery</p></div>
+  </div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+  <div class="cta">
+    <div class="eyebrow">North Star</div>
+    <h2>AI is not a project. It is becoming the operating model.</h2>
+    <p>Build the strategy. Build the agents. Build the talent. Deploy the AI workforce. Operate it continuously. Measure the value.</p>
+    <div class="actions"><a class="btn primary" href="mailto:contact@yourcompany.com?subject=Enterprise%20AI%20Transformation">Email Our AI Team →</a><a class="btn" href="#agents">Explore the Agent Portfolio</a></div>
+    <div class="contact-options">
+      <a class="contact-option" href="mailto:contact@yourcompany.com?subject=Enterprise%20AI%20Transformation">
+        <span class="ci">✉️</span><span><strong>Email</strong><small>contact@yourcompany.com</small></span>
+      </a>
+      <a class="contact-option" href="tel:+18005550199">
+        <span class="ci">📞</span><span><strong>Phone</strong><small>+1 (800) 000-0000</small></span>
+      </a>
+      <a class="contact-option" href="#chat" onclick="openChat(event)">
+        <span class="ci">💬</span><span><strong>AI Transformation Chat</strong><small>Start a conversation</small></span>
+      </a>
+    </div>
+    <div id="chat" class="card" style="display:none;margin-top:18px">
+      <h3>AI Transformation Chat</h3>
+      <p>Tell us what you want to transform — customer service, sales, HR, finance, RAG, agents or enterprise AI strategy.</p>
+      <a class="btn primary" href="mailto:contact@yourcompany.com?subject=AI%20Transformation%20Chat">Continue by Email →</a>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap footer">
+  <div>© 2026 Enterprise AI Transformation Factory</div>
+  <div>Strategy • Engineering • Agents • Talent • Trust • Operations</div>
+</div>
+</footer>
+
+<script>
+function setTheme(theme){
+  document.body.classList.remove('theme-light','theme-violet','theme-emerald');
+  if(theme) document.body.classList.add(theme);
+  localStorage.setItem('aiFactoryTheme', theme || 'dark');
+  document.querySelectorAll('.theme-dot').forEach(x=>x.classList.remove('active'));
+  const active = theme === 'theme-light' ? '.theme-dot.light' :
+                 theme === 'theme-violet' ? '.theme-dot.violet' :
+                 theme === 'theme-emerald' ? '.theme-dot.emerald' : '.theme-dot.dark';
+  const el=document.querySelector(active); if(el) el.classList.add('active');
+}
+function openChat(e){
+  e.preventDefault();
+  const chat=document.getElementById('chat');
+  if(chat){chat.style.display='block';chat.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+(function(){
+  const saved=localStorage.getItem('aiFactoryTheme');
+  if(saved && saved!=='dark') setTheme(saved);
+})();
+</script>
+
+</body>
+</html>
